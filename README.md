@@ -8,7 +8,7 @@ It computes a final grade (30% prelim, 30% midterm, 40% finals) and a PASSED/FAI
 
 ## Team
 
-Team description: (one sentence about your team – BOTH partners edit THIS line in Activity 1)
+Team description: We are Andrea and Stephanie, collaborating to develop the ipt2-gradecalc project using Git and GitHub.
 
 | Role      | Name                   | GitHub username          |
 |-----------|------------------------|--------------------------|
