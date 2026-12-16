@@ -8,7 +8,8 @@ It computes a final grade (30% prelim, 30% midterm, 40% finals) and a PASSED/FAI
 
 ## Team
 
-Team description: (i am Stephanie Gyle Dagohoy and Andrea Necol Patac, doing this activity 01)
+Team description: We are Stephanie and Andrea, working together to develop the ipt2-gradecalc project for IT 316.
+
 
 | Role      | Name                   | GitHub username          |
 |-----------|------------------------|--------------------------|
