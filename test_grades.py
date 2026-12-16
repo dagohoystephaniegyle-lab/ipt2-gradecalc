@@ -5,12 +5,11 @@ from grades import compute_final_grade, remark
 
 # ---------------------------------------------------------------------
 # EXAMPLE (keep it – it counts as 1 of your 8 tests)
-# Arrange – Act – Assert, like Slide 17.
 # ---------------------------------------------------------------------
 def test_typical_scores():
-    prelim, midterm, finals = 80, 85, 90             # Arrange
-    result = compute_final_grade(prelim, midterm, finals)   # Act
-    assert result == pytest.approx(85.5)             # Assert: 24 + 25.5 + 36
+    prelim, midterm, finals = 80, 85, 90
+    result = compute_final_grade(prelim, midterm, finals)
+    assert result == pytest.approx(85.5)
 
 
 # ---------------------------------------------------------------------
@@ -19,9 +18,9 @@ def test_typical_scores():
 @pytest.mark.parametrize(
     "prelim, midterm, finals, expected",
     [
-        (70, 75, 80, 75.5),     # 21.0 + 22.5 + 32.0 = 75.5
-        (90, 92, 95, 92.6),     # 27.0 + 27.6 + 38.0 = 92.6
-        (60, 65, 70, 65.5),     # 18.0 + 19.5 + 28.0 = 65.5
+        (70, 75, 80, 75.5),
+        (90, 92, 95, 92.6),
+        (60, 65, 70, 65.5),
     ],
 )
 def test_normal_values(prelim, midterm, finals, expected):
@@ -40,10 +39,36 @@ def test_all_perfect_scores():
 
 
 # ---------------------------------------------------------------------
-# TODO 3 – THE PASSING BOUNDARY (remark) -> Partner B will add this
+# TODO 3 – THE PASSING BOUNDARY (remark)
 # ---------------------------------------------------------------------
+@pytest.mark.parametrize(
+    "grade, expected_remark",
+    [
+        (74.99, "FAILED"),
+        (75.0, "PASSED"),
+        (75.01, "PASSED"),
+        (0.0, "FAILED"),
+        (100.0, "PASSED"),
+    ],
+)
+def test_remark_boundaries(grade, expected_remark):
+    assert remark(grade) == expected_remark
 
 
 # ---------------------------------------------------------------------
-# TODO 4 – INVALID SCORES -> Partner B will add this
+# TODO 4 – INVALID SCORES
 # ---------------------------------------------------------------------
+@pytest.mark.parametrize(
+    "prelim, midterm, finals",
+    [
+        (-1, 80, 80),
+        (101, 80, 80),
+        (80, -0.01, 80),
+        (80, 100.01, 80),
+        (80, 80, -5),
+        (80, 80, 105),
+    ],
+)
+def test_invalid_scores_raise_value_error(prelim, midterm, finals):
+    with pytest.raises(ValueError):
+        compute_final_grade(prelim, midterm, finals)
