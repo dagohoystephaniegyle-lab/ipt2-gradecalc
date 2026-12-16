@@ -10,10 +10,10 @@ It computes a final grade (30% prelim, 30% midterm, 40% finals) and a PASSED/FAI
 
 Team description: (one sentence about your team – BOTH partners edit THIS line in Activity 1)
 
-| Role      | Name                   | GitHub username           |
-|-----------|------------------------|---------------------------|
-| Partner A | Stephanie Gyle Dagohoy |  dagohoystephaniegyle-lab |
-| Partner B | Andrea Necol Patac     |  patacandrea-coder        |
+| Role      | Name                   | GitHub username          |
+|-----------|------------------------|--------------------------|
+| Partner A | Stephanie Gyle Dagohoy | dagohoystephaniegyle-lab |
+| Partner B | Andrea Necol Patac     | patacandrea-coder        |
 
 ## How to run the tests
 
